@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGUMI X FUSIGURO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-blue: #00DFFF;
+            --secondary-blue: #00AACC;
+            --dark-bg: #0A0A0A;
+            --card-bg-light: #FFFFFF;
+            --text-dark: #333333;
+            --text-faded-dark: #666666;
+            --glow-strong: 0 0 20px rgba(0, 223, 255, 0.8);
+            --glow-subtle: 0 0 10px rgba(0, 223, 255, 0.4);
+            --border-gradient: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+        }
+
+        body {
+            font-family: 'El Messiri', sans-serif;
+            background: linear-gradient(to bottom right, #ADD8E6, #ffffff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #000;
+        }
+
+        .text-gradient-blue {
+            background: var(--border-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px #00FFFF, 0 0 20px #00FFFF;
+        }
+
+        .card {
+            background: var(--card-bg-light);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), var(--glow-subtle);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--border-gradient);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3), var(--glow-subtle);
+        }
+
+        .btn-small {
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--border-gradient);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            background: rgba(240, 240, 240, 0.8);
+            color: var(--text-dark);
+            font-size: 1rem;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .input-field::placeholder {
+            color: var(--text-faded-dark);
+        }
+
+        .input-field:focus {
+            outline: none;
+            box-shadow: 0 0 10px var(--primary-blue), inset 0 0 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .circle-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 2px solid var(--primary-blue);
+            box-shadow: var(--glow-subtle);
+        }
+
+        .circle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 223, 255, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 223, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 223, 255, 0); }
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid var(--primary-blue);
+            width: 24px;
+            height: 24px;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .page {
+            position: absolute;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out, visibility 0.8s;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .page.exiting {
+            opacity: 0;
+            transform: translateY(-20px);
+            visibility: hidden;
+        }
+
+        #customToast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeInOut 3s ease-in-out;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            90% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+        }
+
+        .history-item {
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .history-item.pending { border-left-color: #FFD600; background: #fffbe6; }
+        .history-item.win { border-left-color: #00FFFF; background: #e0f7fa; }
+        .history-item.loss { border-left-color: #FF0000; background: #fdecea; }
+        .history-item span { font-weight: 600; }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal > div {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-buttons {
+            margin-top: 20px;
+        }
+
+        .btn-modal {
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+        }
+
+        .btn-confirm { background-color: #00DFFF; }
+        .btn-cancel { background-color: #EF4444; }
+    </style>
+</head>
+<body>
+    <div id="app-container" class="relative w-full h-full flex justify-center items-center">
+        <div id="login-screen" class="page active">
+            <div class="card p-8 flex flex-col gap-6">
+                <div class="circle-image">
+                    <img src="https://i.ibb.co/dwbw3cRV/Gemini-Generated-Image-yylulgyylulgyylu.png" alt="App Logo">
+                </div>
+                <h1 class="text-3xl font-extrabold text-gradient-blue glow-text animate-floating">
+                    <i class="fas fa-lock mr-2"></i> FUSIGURO X MEGUMI <br> <span class="text-xl font-semibold">LOGIN</span>
+                </h1>
+                <div class="space-y-4">
+                    <input type="text" id="accessKey" placeholder="Enter Access Key" class="input-field">
+                </div>
+                <button class="btn animate-pulse-glow" onclick="login()">
+                    <span id="login-btn-text">Login</span>
+                    <div id="login-spinner" class="loader hidden"></div>
+                </button>
+                <button class="btn-small" onclick="window.location.href='https://t.me/TOJIBHAI_007'">
+                    <i class="fas fa-headset mr-2"></i> Contact Owner
+                </button>
+            </div>
+        </div>
+
+        <div id="dashboard-screen" class="page">
+            <div class="card p-8 flex flex-col gap-6">
+                <h1 class="text-3xl font-extrabold text-gradient-blue glow-text">
+                    <i class="fas fa-tachometer-alt mr-2"></i> Login Dashboard
+                </h1>
+                <div class="space-y-3 text-left">
+                    <p class="text-lg font-semibold text-gray-800">
+                        <i class="fas fa-key mr-2 text-primary-blue"></i> Key Name: <span id="keyName" class="font-normal text-gray-600"></span>
+                    </p>
+                    <p class="text-lg font-semibold text-gray-800">
+                        <i class="fas fa-clock mr-2 text-primary-blue"></i> Key Validity Time: <span id="keyValidity" class="font-normal text-gray-600"></span>
+                    </p>
+                    <p class="text-lg font-semibold text-gray-800">
+                        <i class="fas fa-calendar-alt mr-2 text-primary-blue"></i> Key Expiry Date & Time: <span id="keyExpiry" class="font-normal text-gray-600"></span>
+                    </p>
+                    <p class="text-lg font-semibold text-gray-800">
+                        <i class="fas fa-laptop-code mr-2 text-primary-blue"></i> Your Device ID: <span id="deviceId" class="font-normal text-gray-600"></span>
+                    </p>
+                </div>
+                <button class="btn" onclick="startApplication()">
+                    <i class="fas fa-rocket"></i> Start Application
+                </button>
+                <button class="btn-small mt-4 bg-gray-500 hover:bg-gray-600" style="background: linear-gradient(to right, #6B7280, #4B5563); color: white;" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <div id="prediction-screen" class="page p-4">
+            <header class="mb-6">
+                <h1 class="glow-text animate__animated animate__fadeInDown">MEGUMI X FUSIGURO</h1>
+            </header>
+            <main class="max-w-3xl mx-auto">
+                <section id="homeSection" class="content-section active">
+                    <div class="bg-white bg-opacity-90 rounded-2xl shadow-md p-6 mb-6">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h2 class="text-xl font-bold mb-1">Period</h2>
+                                <p id="nextPeriod" class="text-lg font-semibold p-2 rounded bg-gray-100">Loading...</p>
+                            </div>
+                            <div class="text-right">
+                                <h2 class="text-xl font-bold mb-1">Prediction</h2>
+                                <p id="predictionText" class="text-lg font-semibold p-2 rounded bg-gray-100">...</p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-sm text-gray-500">Lucky Numbers:</p>
+                            <p id="luckyNumbers" class="text-base font-medium">--</p>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-sm">Confidence</p>
+                            <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden">
+                                <div id="confidenceFill" class="h-full bg-cyan-400" style="width: 0%"></div>
+                            </div>
+                            <p id="confidenceText" class="text-sm mt-1">0%</p>
+                        </div>
+                    </div>
+                    <div class="bg-white bg-opacity-90 rounded-2xl shadow-md p-6 mb-6">
+                        <h2 class="text-xl font-semibold text-center mb-2">Win / Loss Status</h2>
+                        <div class="text-center text-3xl font-bold">
+                            🟢 Wins: <span id="winCount">0</span> | 🔴 Losses: <span id="lossCount">0</span>
+                        </div>
+                        <div class="mt-4">
+                            <div class="h-4 bg-gray-300 rounded-full">
+                                <div id="winBar" class="h-full bg-green-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <p class="text-center mt-2 text-sm">Win Rate: <span id="winRate">0%</span></p>
+                        </div>
+                    </div>
+                </section>
+                <section id="historySection" class="content-section">
+                    <div class="bg-white bg-opacity-90 rounded-2xl shadow-md p-6 mb-6">
+                        <h2 class="text-2xl font-bold text-center mb-4">History</h2>
+                        <ul id="historyList" class="space-y-4 max-h-[70vh] overflow-y-auto"></ul>
+                    </div>
+                </section>
+                <section id="aboutSection" class="content-section">
+                    <div class="bg-white bg-opacity-90 rounded-2xl shadow-md p-6 mb-6 text-center space-y-2">
+                        <h2 class="text-2xl font-bold mb-2">ABOUT</h2>
+                        <p>Owner: <a href="https://t.me/fusiguro1" class="text-blue-500 underline">@fusiguro1</a></p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="customToast" class="hidden"></div>
+
+    <div id="confirmModal" class="modal hidden">
+        <div>
+            <h3 id="modalMessage">Confirm Action</h3>
+            <div class="flex justify-center gap-4 modal-buttons">
+                <button id="cancelModalBtn" class="btn-modal btn-cancel">Cancel</button>
+                <button id="confirmModalBtn" class="btn-modal btn-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAvkd5wRPPKLTTr5HUBhvQs5tpb29kQFKk",
+            authDomain: "megumi-596bd.firebaseapp.com",
+            projectId: "megumi-596bd",
+            storageBucket: "megumi-596bd.firebasestorage.app",
+            messagingSenderId: "298904516151",
+            appId: "1:298904516151:web:6d8881e235668c29a731b2",
+            measurementId: "G-HQKLQ4B8DY",
+            databaseURL: "https://megumi-596bd-default-rtdb.firebaseio.com"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const keysRef = ref(db, 'licenseKeys');
+
+        let deviceId = localStorage.getItem('deviceId');
+        if (!deviceId) {
+            deviceId = 'device_' + Math.random().toString(36).substring(2, 15);
+            localStorage.setItem('deviceId', deviceId);
+        }
+
+        const confirmModal = document.getElementById('confirmModal');
+        const modalMessage = document.getElementById('modalMessage');
+        const cancelModalBtn = document.getElementById('cancelModalBtn');
+        const confirmModalBtn = document.getElementById('confirmModalBtn');
+
+        function showCustomModal(message, isConfirm = false) {
+            return new Promise(resolve => {
+                modalMessage.textContent = message;
+                confirmModal.classList.remove('hidden');
+                confirmModal.classList.add('flex');
+
+                if (isConfirm) {
+                    cancelModalBtn.style.display = 'inline-block';
+                    confirmModalBtn.textContent = 'Confirm';
+                    confirmModalBtn.onclick = () => {
+                        confirmModal.classList.remove('flex');
+                        confirmModal.classList.add('hidden');
+                        resolve(true);
+                    };
+                    cancelModalBtn.onclick = () => {
+                        confirmModal.classList.remove('flex');
+                        confirmModal.classList.add('hidden');
+                        resolve(false);
+                    };
+                } else {
+                    cancelModalBtn.style.display = 'none';
+                    confirmModalBtn.textContent = 'OK';
+                    confirmModalBtn.onclick = () => {
+                        confirmModal.classList.remove('flex');
+                        confirmModal.classList.add('hidden');
+                        resolve(true);
+                    };
+                }
+            });
+        }
+
+        function showPage(pageId) {
+            const currentPage = document.querySelector('.page.active');
+            if (currentPage) {
+                currentPage.classList.remove('active');
+                currentPage.classList.add('exiting');
+                setTimeout(() => {
+                    currentPage.classList.remove('exiting');
+                    const nextPage = document.getElementById(pageId);
+                    if (nextPage) {
+                        nextPage.classList.add('active');
+                    }
+                }, 700);
+            } else {
+                const nextPage = document.getElementById(pageId);
+                if (nextPage) {
+                    nextPage.classList.add('active');
+                }
+            }
+        }
+
+        function showToast(message, isSuccess) {
+            let toast = document.getElementById('customToast');
+            toast.textContent = message;
+            toast.style.background = isSuccess
+                ? 'linear-gradient(to right, #28a745, #20c997)'
+                : 'linear-gradient(to right, #dc3545, #c82333)';
+            toast.style.display = 'block';
+            toast.classList.remove('fadeInOut');
+            void toast.offsetWidth;
+            toast.classList.add('fadeInOut');
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        window.login = async function() {
+            const accessKey = document.getElementById('accessKey').value.trim();
+            const loginBtnText = document.getElementById('login-btn-text');
+            const loginSpinner = document.getElementById('login-spinner');
+
+            if (accessKey === "") {
+                showToast('Please enter an access key.', false);
+                return;
+            }
+
+            loginBtnText.classList.add('hidden');
+            loginSpinner.classList.remove('hidden');
+
+            try {
+                const snapshot = await get(keysRef);
+                const keys = snapshot.val();
+
+                if (!keys) {
+                    showToast('Incorrect access key. Please try again.', false);
+                    return;
+                }
+
+                let foundKeyId = null;
+                let foundKeyData = null;
+
+                for (const keyId in keys) {
+                    if (keys[keyId].key === accessKey) {
+                        foundKeyId = keyId;
+                        foundKeyData = keys[keyId];
+                        break;
+                    }
+                }
+
+                if (!foundKeyData) {
+                    showToast('Incorrect access key. Please try again.', false);
+                } else if (!foundKeyData.isActive) {
+                    showToast('This access key has been revoked or is inactive.', false);
+                } else if (foundKeyData.expiresAt !== 'never' && new Date(foundKeyData.expiresAt) < new Date()) {
+                    showToast('This access key has expired.', false);
+                } else {
+                    if (foundKeyData.deviceId && foundKeyData.deviceId !== deviceId) {
+                        const confirmed = await showCustomModal(
+                            `This key is already in use on another device (${foundKeyData.deviceId}). ` +
+                            `Do you want to unlink it from the old device and link it to this device?`, true
+                        );
+                        if (!confirmed) {
+                            showToast('Login cancelled.', false);
+                            return;
+                        }
+                    }
+
+                    await update(ref(db, `licenseKeys/${foundKeyId}`), { deviceId: deviceId });
+                    showToast('Login Success!', true);
+                    document.getElementById('keyName').textContent = foundKeyData.key;
+                    document.getElementById('keyValidity').textContent = foundKeyData.expiresAt === 'never' ? 'Never' : 'Active until expired';
+                    document.getElementById('keyExpiry').textContent = foundKeyData.expiresAt === 'never' ? 'Never' : new Date(foundKeyData.expiresAt).toLocaleString();
+                    document.getElementById('deviceId').textContent = deviceId;
+                    setTimeout(() => {
+                        showPage('dashboard-screen');
+                    }, 1000);
+                }
+            } catch (error) {
+                console.error("Error during login:", error);
+                showToast('An error occurred. Please try again.', false);
+            } finally {
+                loginBtnText.classList.remove('hidden');
+                loginSpinner.classList.add('hidden');
+            }
+        }
+
+        window.startApplication = function() {
+            showToast('Redirecting to main page...', true);
+            setTimeout(() => {
+                showPage('prediction-screen');
+                // Trigger initial data fetch when prediction screen is shown
+                fetchData();
+            }, 1000);
+        }
+
+        window.logout = function() {
+            showToast('Logging out...', true);
+            document.getElementById('accessKey').value = '';
+            setTimeout(() => {
+                showPage('login-screen');
+            }, 1000);
+        }
+
+        const API_URL = "https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?ts";
+        const nextPeriodEl = document.getElementById("nextPeriod");
+        const predictionTextEl = document.getElementById("predictionText");
+        const luckyNumbersEl = document.getElementById("luckyNumbers");
+        const winCountEl = document.getElementById("winCount");
+        const lossCountEl = document.getElementById("lossCount");
+        const winRateEl = document.getElementById("winRate");
+        const winBar = document.getElementById("winBar");
+        const confidenceFill = document.getElementById("confidenceFill");
+        const confidenceText = document.getElementById("confidenceText");
+        const historyList = document.getElementById("historyList");
+
+        let lastPeriod = null;
+        let lastPrediction = null;
+        let lastResultShownFor = null;
+        let wins = 0, losses = 0;
+
+        function getRecentBigSmallSequence(list, count = 50) {
+            return list.slice(0, count).map(item => parseInt(item.number) >= 5 ? 'BIGG' : 'SMALL');
+        }
+
+        function smartPredictFromPattern(seq) {
+            const bigCount = seq.filter(x => x === 'BIGG').length;
+            const smallCount = seq.length - bigCount;
+            const confidence = Math.round((Math.max(bigCount, smallCount) / seq.length) * 100);
+            confidenceFill.style.width = confidence + '%';
+            confidenceText.textContent = confidence + '%';
+            return bigCount >= smallCount ? 'BIGG' : 'SMALL';
+        }
+
+        function getRandomDigits() {
+            const a = Math.floor(Math.random() * 10);
+            let b;
+            do { b = Math.floor(Math.random() * 10); } while (a === b);
+            return [a, b];
+        }
+
+        function updateUI(period, prediction, nums) {
+            nextPeriodEl.textContent = period;
+            predictionTextEl.textContent = prediction;
+            luckyNumbersEl.textContent = `${nums[0]}, ${nums[1]}`;
+        }
+
+        function updateStatusBar() {
+            winCountEl.textContent = wins;
+            lossCountEl.textContent = losses;
+            const total = wins + losses;
+            const rate = total > 0 ? Math.round((wins / total) * 100) : 0;
+            winRateEl.textContent = `${rate}%`;
+            winBar.style.width = `${rate}%`;
+        }
+
+        function addToHistory(period, predicted, actual, number) {
+            const li = document.createElement("li");
+            const isWin = predicted === actual;
+            li.className = `history-item ${isWin ? 'win' : 'loss'}`;
+            li.innerHTML = `<div class="flex justify-between">
+                <span>#${period}</span>
+                <span>${predicted} → <strong>${actual}</strong> [${number}]</span>
+                <span>${isWin ? '🏆' : '❌'}</span></div>`;
+            historyList.prepend(li);
+            if (isWin) wins++; else losses++;
+            updateStatusBar();
+        }
+
+        async function fetchData() {
+            const predictionScreen = document.getElementById('prediction-screen');
+            if (!predictionScreen.classList.contains('active')) {
+                return;
+            }
+
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                const list = data?.data?.list || [];
+                if (!list.length) return;
+
+                const currentPeriod = list[0].issueNumber;
+                const actualNumber = parseInt(list[0].number);
+                const actualResult = actualNumber >= 5 ? 'BIGG' : 'SMALL';
+
+                if (lastPrediction && lastPrediction.period !== currentPeriod && lastResultShownFor !== currentPeriod) {
+                    addToHistory(currentPeriod, lastPrediction.prediction, actualResult, actualNumber);
+                    lastResultShownFor = currentPeriod;
+                }
+
+                if (lastPeriod !== currentPeriod) {
+                    lastPeriod = currentPeriod;
+                    const seq = getRecentBigSmallSequence(list);
+                    const prediction = smartPredictFromPattern(seq);
+                    const luckyDigits = getRandomDigits();
+                    const nextPeriod = String(BigInt(currentPeriod) + 1n);
+                    updateUI(nextPeriod, prediction, luckyDigits);
+                    lastPrediction = { period: nextPeriod, prediction };
+                }
+            } catch (err) {
+                console.error("Error fetching data:", err);
+                nextPeriodEl.textContent = "Error";
+                predictionTextEl.textContent = "--";
+                luckyNumbersEl.textContent = "--";
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('login-screen');
+        });
+
+        setInterval(fetchData, 4000);
+    </script>
+</body>
+</html>
